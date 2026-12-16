@@ -26,4 +26,6 @@ Open `index.html` in a browser. Once Phase 1 splits the code into several files,
 
 ## Status
 
-Phase 0 (set-up): this test page checks the fonts, colours and one sample bar on a phone.
+Phase 0 (set-up): done. The test page checks the fonts, colours and one sample bar on a phone.
+
+Phase 1, tasks 1.1 to 1.3: the rhythm model (`js/rhythm.js`), generator (`js/generator.js`) and notation rule (`js/notation.js`), with 57 tests. Run them with `npm test` (needs Node.js; nothing to install).
