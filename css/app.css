@@ -1,0 +1,90 @@
+/* Rhythm Generator - app styles.
+   Colours, fonts and sizes come from the Objective Guitar design system tokens in css/tokens/.
+   The app uses the light (paper) surfaces, to match the course pages. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--og-paper);
+  color: var(--og-grey-on-paper);
+  font-family: var(--og-font-body);
+  font-size: var(--og-size-body-page);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--og-font-heading);
+  color: var(--og-ink-on-paper);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+h1 { font-size: 28px; color: #ffffff; }
+h2 { font-size: 24px; }
+h3 { font-size: 18px; margin-top: 28px; }
+p { margin: 0 0 12px; }
+
+.eyebrow {
+  font-family: var(--og-font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: var(--og-tracking-eyebrow-caps);
+  text-transform: uppercase;
+  color: var(--og-grey-mid);
+  margin: 0 0 6px;
+  display: block;
+}
+
+.top {
+  background: var(--og-ink);
+  padding: 20px;
+}
+.top .eyebrow { color: var(--og-orange); }
+
+.page {
+  max-width: var(--og-reading-width);
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid var(--og-paper-line);
+  padding: 24px 20px;
+}
+
+.font-sample { font-size: 20px; color: var(--og-ink-on-paper); }
+.font-sample.heading { font-family: var(--og-font-heading); font-weight: 700; }
+.font-sample.body { font-family: var(--og-font-body); }
+
+.swatches {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.swatches li {
+  font-family: var(--og-font-heading);
+  font-size: 13px;
+  color: var(--og-ink-on-paper);
+}
+.swatches .chip {
+  display: block;
+  height: 44px;
+  border: 1px solid var(--og-paper-line);
+  margin-bottom: 4px;
+}
+
+.bar svg { width: 100%; height: auto; display: block; }
+
+.foot {
+  max-width: var(--og-reading-width);
+  margin: 0 auto;
+  padding: 0 20px 32px;
+  font-family: var(--og-font-heading);
+  font-size: 12px;
+  color: var(--og-grey-mid);
+}

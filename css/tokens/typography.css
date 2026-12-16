@@ -1,0 +1,51 @@
+/* Objective Guitar type system. Roboto for anything structural, Heebo for prose.
+   Headings are bold and almost always UPPERCASE; body copy is sentence case and airy. */
+:root{
+  /* weights */
+  --og-weight-light:300;
+  --og-weight-regular:400;
+  --og-weight-medium:500;
+  --og-weight-bold:700;
+  --og-weight-black:900;
+
+  /* sizes — measured off the live homepage at a 1512px viewport */
+  --og-size-display:80px;   /* hero H1: UNDERSTAND / MUSIC */
+  --og-size-display-sm:56px;/* hero H1 on narrow viewports */
+  --og-size-number:60px;    /* the big "1." "2." "3." */
+  --og-size-h2:30px;        /* section headings, uppercase */
+  --og-size-h2-sm:26px;
+  --og-size-h3:20px;        /* card titles, title case */
+  --og-size-h4:17px;        /* stacked caps sub-heads inside numbered features */
+  --og-size-lead:20px;      /* centred intro paragraphs, white */
+  --og-size-body:15px;      /* default prose */
+  --og-size-sm:13px;        /* dense prose, eyebrows, footer column heads */
+  --og-size-xs:12px;        /* FAQ questions, footer links */
+  --og-size-micro:11px;     /* chips, copyright, button labels */
+
+  /* line heights */
+  --og-leading-display:0.9;
+  --og-leading-heading:1.2;
+  --og-leading-lead:1.6;
+  --og-leading-body:1.75;   /* the site's prose is deliberately loose */
+  --og-leading-tight:1.45;
+
+  /* letter spacing */
+  --og-tracking-display:-0.015em;
+  --og-tracking-heading:0em;
+  --og-tracking-button:0.02em;
+  --og-tracking-eyebrow:0.01em;
+
+  /* composed roles */
+  --og-type-display:var(--og-weight-bold) var(--og-size-display)/var(--og-leading-display) var(--og-font-heading);
+  --og-type-number:var(--og-weight-bold) var(--og-size-number)/1 var(--og-font-heading);
+  --og-type-h2:var(--og-weight-bold) var(--og-size-h2)/var(--og-leading-heading) var(--og-font-heading);
+  --og-type-h3:var(--og-weight-bold) var(--og-size-h3)/var(--og-leading-heading) var(--og-font-heading);
+  --og-type-h4:var(--og-weight-bold) var(--og-size-h4)/1.3 var(--og-font-heading);
+  --og-type-lead:var(--og-weight-regular) var(--og-size-lead)/var(--og-leading-lead) var(--og-font-body);
+  --og-type-body:var(--og-weight-regular) var(--og-size-body)/var(--og-leading-body) var(--og-font-body);
+  --og-type-sm:var(--og-weight-regular) var(--og-size-sm)/var(--og-leading-body) var(--og-font-body);
+  --og-type-eyebrow:var(--og-weight-regular) var(--og-size-sm)/1.4 var(--og-font-body);
+  --og-type-button:var(--og-weight-bold) var(--og-size-micro)/1 var(--og-font-heading);
+  --og-type-nav:var(--og-weight-regular) 14px/1 var(--og-font-heading);
+  --og-type-micro:var(--og-weight-regular) var(--og-size-micro)/1.5 var(--og-font-body);
+}

@@ -1,0 +1,34 @@
+/* Light surfaces — added for the 2026 page redesigns, which alternate dark statement
+   sections with warm off-white editorial sections. The live site has no light mode;
+   these roles come from the Objective Guitar Visual Design Framework brief. */
+:root{
+  --og-paper:#f4f2ed;          /* warm off-white — primary light section background */
+  --og-paper-alt:#e8e5df;      /* light neutral — cards and inset blocks on paper */
+  --og-paper-line:#d8d4cb;     /* hairline on paper */
+  --og-ink-on-paper:#171717;   /* primary text on light */
+  --og-grey-on-paper:#5f5f5b;  /* body copy on light */
+  --og-grey-mid:#8a8a86;       /* supporting copy and eyebrow labels on light */
+
+  --og-bg-light:var(--og-paper);
+  --og-bg-light-alt:var(--og-paper-alt);
+  --og-surface-card-light:var(--og-paper-alt);
+  --og-text-on-light:var(--og-ink-on-paper);
+  --og-text-body-on-light:var(--og-grey-on-paper);
+  --og-text-muted-on-light:var(--og-grey-mid);
+  --og-border-on-light:var(--og-paper-line);
+
+  /* Editorial type scale for the redesigned pages (framework hierarchy). */
+  --og-size-h1-page:60px;
+  --og-size-h2-page:40px;
+  --og-size-h3-page:26px;
+  --og-size-body-page:17px;
+  --og-size-support-page:15px;
+  --og-tracking-eyebrow-caps:0.14em;
+
+  /* Editorial layout (wider than the current 1100px Avada site width). */
+  --og-container-editorial:1200px;
+  --og-reading-width:700px;
+  --og-gutter-editorial:60px;
+  --og-section-py-editorial:96px;
+  --og-section-py-hero:120px;
+}

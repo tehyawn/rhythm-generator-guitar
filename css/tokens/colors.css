@@ -1,0 +1,72 @@
+/* Objective Guitar colour system — sampled from the live site (objectiveguitar.com).
+   The brand is a dark-first system: near-black surfaces, white type, one orange accent. */
+:root{
+  /* --- Neutrals: near-black stack --- */
+  --og-black:#000000;          /* true black — full-bleed photo sections bleed into it */
+  --og-ink:#030303;            /* default page background (81% of the homepage) */
+  --og-ink-raised:#0a0a0a;     /* barely-raised band, used for soft section separation */
+  --og-charcoal:#191919;       /* alternate section band + testimonial cards */
+  --og-charcoal-2:#1e1e1e;     /* chips, inputs, accordion controls */
+  --og-charcoal-3:#282828;     /* hover state for charcoal surfaces */
+  --og-line:#262626;           /* hairline rules and dividers */
+  --og-line-soft:#1c1c1c;      /* faintest divider, on ink */
+
+  /* --- Neutrals: light stack --- */
+  --og-white:#ffffff;
+  --og-grey-100:#f8f8f8;       /* off-white, large display type on photos */
+  --og-grey-200:#d6d6d6;
+  --og-grey-300:#a8a8a8;       /* default body copy on dark */
+  --og-grey-400:#8a8a8a;       /* muted labels, eyebrows, axis labels */
+  --og-grey-500:#5c5c5c;       /* faint hints ("Keep Scrolling To Learn More") */
+
+  /* --- Accent: orange. The only brand colour. --- */
+  --og-orange:#ff7e00;         /* buttons, inline emphasis, FAQ questions, footer links */
+  --og-orange-hover:#fe914c;   /* lighter — hover on solid orange */
+  --og-orange-press:#e06e00;   /* darker — pressed */
+  --og-orange-tint:rgba(255,126,0,.14); /* faint fill behind orange elements */
+
+  /* --- Data / contrast pair (used in the growth chart) --- */
+  --og-teal:#00c2cb;           /* the "without understanding" counter-series */
+
+  /* --- Feature gradient: reserved for a few title-case feature headings --- */
+  --og-indigo:#3527cd;
+  --og-rose:#e5619d;
+
+  /* --- Third-party, not brand --- */
+  --og-whatsapp:#27d366;       /* floating WhatsApp contact pill only */
+
+  /* --- Semantic aliases: use these in components --- */
+  --og-bg:var(--og-ink);
+  --og-bg-alt:var(--og-charcoal);
+  --og-bg-photo:var(--og-black);
+  --og-surface-card:var(--og-charcoal);
+  --og-surface-chip:var(--og-charcoal-2);
+  --og-surface-input:var(--og-charcoal-2);
+
+  --og-text-display:var(--og-white);
+  --og-text-heading:var(--og-white);
+  --og-text-body:var(--og-grey-300);
+  --og-text-lead:var(--og-white);
+  --og-text-muted:var(--og-grey-400);
+  --og-text-faint:var(--og-grey-500);
+  --og-text-emphasis:var(--og-orange);
+  --og-text-inverse:var(--og-ink);
+
+  --og-link:var(--og-orange);
+  --og-link-hover:var(--og-orange-hover);
+
+  --og-border:var(--og-line);
+  --og-border-strong:var(--og-charcoal-3);
+  --og-rule-accent:var(--og-white);
+
+  --og-action-bg:var(--og-orange);
+  --og-action-fg:var(--og-white);
+  --og-action-bg-hover:var(--og-orange-hover);
+  --og-action-bg-press:var(--og-orange-press);
+  --og-action-quiet-bg:transparent;
+  --og-action-quiet-border:var(--og-white);
+  --og-action-inverse-bg:var(--og-white);
+  --og-action-inverse-fg:var(--og-ink);
+  --og-action-disabled-bg:var(--og-charcoal-3);
+  --og-action-disabled-fg:var(--og-grey-500);
+}

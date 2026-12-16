@@ -1,0 +1,33 @@
+/* Spacing and layout. The site is a WordPress/Avada build on a 1100px content width. */
+:root{
+  --og-space-1:4px;
+  --og-space-2:8px;
+  --og-space-3:12px;
+  --og-space-4:16px;
+  --og-space-5:20px;
+  --og-space-6:24px;
+  --og-space-7:32px;
+  --og-space-8:40px;
+  --og-space-9:48px;
+  --og-space-10:64px;
+  --og-space-11:80px;
+  --og-space-12:100px;
+  --og-space-13:120px;
+
+  --og-container:1100px;      /* Avada site width */
+  --og-container-narrow:720px;/* centred intro paragraphs */
+  --og-gutter:30px;
+
+  --og-section-py:100px;      /* standard vertical section padding */
+  --og-section-py-lg:120px;   /* hero-adjacent / statement sections */
+  --og-section-py-sm:64px;
+
+  --og-grid-gap:40px;         /* 3-up feature columns */
+  --og-grid-gap-lg:35px;      /* 2-up media cards */
+  --og-stack-gap:20px;        /* paragraph rhythm */
+  --og-list-gap:9px;          /* chevron benefit lists */
+
+  --og-hero-min-h:640px;
+  --og-nav-h:88px;
+  --og-card-p:45px;           /* photo-background card inner padding */
+}

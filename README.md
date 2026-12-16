@@ -1,0 +1,29 @@
+# Rhythm Generator
+
+A web app that writes rhythm exercises in slash notation and plays them with a click, for Objective Guitar's course **Rhythm for Guitar**. Course pages link to it with their practice settings in the address.
+
+What the app must do is set out in the generator spec, and the order it is built in is in the build plan, both in the Rhythm for Guitar project.
+
+## How it is built
+
+- Plain HTML, CSS and JavaScript. No build step and nothing to install.
+- A static site, so it can be hosted anywhere. Test builds go on GitHub Pages.
+- Colours and fonts come from the Objective Guitar design system, copied into `css/tokens/`. Change them there, not in `css/app.css`.
+
+## Folders
+
+| Path | Holds |
+| --- | --- |
+| `index.html` | The page |
+| `css/tokens/` | Design system tokens (colours, fonts, type sizes, spacing, shapes) |
+| `css/app.css` | The app's own styles, built from the tokens |
+| `js/` | The app's code |
+| `tests/` | Tests, starting with the notation rule in Phase 1 |
+
+## Trying it locally
+
+Open `index.html` in a browser. Once Phase 1 splits the code into several files, run a small local server from this folder instead, for example `python3 -m http.server`, and open `http://localhost:8000`.
+
+## Status
+
+Phase 0 (set-up): this test page checks the fonts, colours and one sample bar on a phone.

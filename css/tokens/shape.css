@@ -1,0 +1,16 @@
+/* Shape. Objective Guitar is a hard-edged system: photos are either full-bleed
+   rectangles or perfect circles, cards have square corners, only buttons take a
+   whisper of radius and only chips/inputs go fully round. */
+:root{
+  --og-radius-none:0px;       /* cards, photo panels, section bands */
+  --og-radius-xs:2px;         /* chart legend swatches */
+  --og-radius-sm:3px;         /* buttons */
+  --og-radius-md:4px;         /* small square icon boxes (FAQ +) */
+  --og-radius-pill:999px;     /* contact chips, inputs, floating CTA */
+  --og-radius-circle:50%;     /* portrait + feature photography */
+
+  --og-border-hairline:1px;
+  --og-border-rule:2px;       /* the short white rule under card titles */
+  --og-rule-w:45px;           /* its length */
+  --og-stroke-icon:2px;       /* icon stroke weight to match the wordmark's weight */
+}
