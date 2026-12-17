@@ -8,7 +8,7 @@ import { writeRhythm, SYMBOL_SETS } from './notation.js';
 import { renderExercise } from './render.js';
 import { Player, buildTimeline, clampTempo } from './audio.js';
 
-const BUILD = 'Phase 1 - tasks 1.1 to 1.7';
+const BUILD = 'Phase 1 - tasks 1.1 to 1.8';
 
 // The 16 one-bar patterns, in the course's order. N = note, R = rest.
 const SIXTEEN = ['NNNN', 'RNNN', 'RRNN', 'RRRN', 'NRRR', 'NNRR', 'NNNR', 'NRNN',
@@ -19,6 +19,7 @@ const $ = id => document.getElementById(id);
 const player = new Player();
 
 let seed = newSeed();
+let bars = 2;           // the Module 1 presets start at 2 bars (spec 6)
 let exercise = null;
 
 function width(el) {
@@ -27,7 +28,7 @@ function width(el) {
 
 function showExercise() {
   const box = $('exercise');
-  exercise = generate({ preset: 'quarters', bars: 4, seed });
+  exercise = generate({ preset: 'quarters', bars, seed });
   box.innerHTML = renderExercise(writeRhythm(exercise.sounds, symbols), exercise.bars, { widthPx: width(box) });
   $('exercise-meta').textContent = `Seed ${seed}`;
 }
@@ -106,15 +107,22 @@ for (const r of document.querySelectorAll('input[name="stroke"]')) {
   r.addEventListener('change', () => { player.stroke = r.value; });
 }
 
-// --- New example ---------------------------------------------------------------------------
+// --- New exercise and bars ---------------------------------------------------------------
 
-$('another').addEventListener('click', () => {
+// Show a new exercise; if it was playing, carry on playing the new one from a fresh count-in.
+function refresh(newRhythm) {
   const wasPlaying = player.playing;
   player.stop();
-  seed = newSeed();
+  if (newRhythm) seed = newSeed();
   showExercise();
   if (wasPlaying) start();
-});
+}
+
+$('new').addEventListener('click', () => refresh(true));
+
+for (const r of document.querySelectorAll('input[name="bars"]')) {
+  r.addEventListener('change', () => { bars = Number(r.value); refresh(true); });
+}
 
 let resizeTimer;
 window.addEventListener('resize', () => {

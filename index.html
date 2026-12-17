@@ -22,10 +22,11 @@
     <section class="card">
       <p class="eyebrow">Phase 1 preview</p>
       <h2>A generated exercise</h2>
-      <p>Press Play: one bar of count-in, then the exercise loops. The full set of controls arrives in task 1.8.</p>
+      <p>Press Play: one bar of count-in, then the exercise loops. Press New exercise for a fresh rhythm.</p>
 
       <div class="controls">
         <button type="button" class="button play" id="play" aria-pressed="false">Play</button>
+        <button type="button" class="button quiet" id="new">New exercise</button>
         <div class="tempo" role="group" aria-label="Tempo">
           <button type="button" class="step" id="slower" aria-label="Slower">&minus;</button>
           <label class="tempo-value"><input type="number" id="bpm" min="40" max="160" step="1" value="60" inputmode="numeric"> <span>BPM</span></label>
@@ -38,6 +39,13 @@
         <label>Rhythm <input type="range" id="rhythm" min="0" max="100" value="80"><output id="rhythm-out">80</output></label>
       </div>
 
+      <div class="choice" role="radiogroup" aria-label="Bars">
+        <span class="choice-label">Bars</span>
+        <label><input type="radio" name="bars" value="2" checked><span>2</span></label>
+        <label><input type="radio" name="bars" value="4"><span>4</span></label>
+        <label><input type="radio" name="bars" value="8"><span>8</span></label>
+      </div>
+
       <div class="strokes" role="radiogroup" aria-label="Strokes">
         <label><input type="radio" name="stroke" value="muted" checked> Muted strokes</label>
         <label><input type="radio" name="stroke" value="open"> Open strokes</label>
@@ -46,7 +54,6 @@
       <p class="status" id="status" aria-live="polite"></p>
       <div id="exercise" class="music"></div>
       <p class="meta" id="exercise-meta"></p>
-      <button type="button" class="button quiet" id="another">Another example</button>
     </section>
 
     <section class="card">

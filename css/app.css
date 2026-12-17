@@ -124,6 +124,20 @@ p { margin: 0 0 12px; }
 .faders input[type="range"] { width: 100%; accent-color: var(--og-orange); height: 32px; }
 .faders output { text-align: right; color: var(--og-grey-mid); font-weight: 400; }
 
+.choice { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.choice-label { font-family: var(--og-font-heading); font-size: 14px; font-weight: 700; color: var(--og-ink-on-paper); width: 64px; }
+.choice label { position: relative; }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice label span {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 44px;
+  font-family: var(--og-font-heading); font-size: 17px; font-weight: 700;
+  color: var(--og-ink-on-paper); background: var(--og-paper-alt);
+  border-radius: 3px; cursor: pointer;
+}
+.choice label input:checked + span { background: var(--og-ink-on-paper); color: #ffffff; }
+.choice input:focus-visible + span { outline: 2px solid var(--og-orange); outline-offset: 2px; }
+
 .strokes { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; }
 .strokes label { font-family: var(--og-font-heading); font-size: 14px; color: var(--og-ink-on-paper); }
 .strokes input { accent-color: var(--og-orange); }
