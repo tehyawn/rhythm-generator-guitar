@@ -22,10 +22,31 @@
     <section class="card">
       <p class="eyebrow">Phase 1 preview</p>
       <h2>A generated exercise</h2>
-      <p>A 4-bar exercise of quarter notes and rests, as Module 1 makes them. Playback and the real controls arrive in later Phase 1 tasks.</p>
+      <p>Press Play: one bar of count-in, then the exercise loops. The full set of controls arrives in task 1.8.</p>
+
+      <div class="controls">
+        <button type="button" class="button play" id="play" aria-pressed="false">Play</button>
+        <div class="tempo" role="group" aria-label="Tempo">
+          <button type="button" class="step" id="slower" aria-label="Slower">&minus;</button>
+          <label class="tempo-value"><input type="number" id="bpm" min="40" max="160" step="1" value="60" inputmode="numeric"> <span>BPM</span></label>
+          <button type="button" class="step" id="faster" aria-label="Faster">+</button>
+        </div>
+      </div>
+
+      <div class="faders">
+        <label>Click <input type="range" id="click" min="0" max="100" value="80"><output id="click-out">80</output></label>
+        <label>Rhythm <input type="range" id="rhythm" min="0" max="100" value="80"><output id="rhythm-out">80</output></label>
+      </div>
+
+      <div class="strokes" role="radiogroup" aria-label="Strokes">
+        <label><input type="radio" name="stroke" value="muted" checked> Muted strokes</label>
+        <label><input type="radio" name="stroke" value="open"> Open strokes</label>
+      </div>
+
+      <p class="status" id="status" aria-live="polite"></p>
       <div id="exercise" class="music"></div>
       <p class="meta" id="exercise-meta"></p>
-      <button type="button" class="button" id="another">Another example</button>
+      <button type="button" class="button quiet" id="another">Another example</button>
     </section>
 
     <section class="card">

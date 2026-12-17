@@ -79,6 +79,62 @@ p { margin: 0 0 12px; }
 }
 .button:active { background: var(--og-orange-press); }
 
+.button.quiet {
+  background: transparent;
+  color: var(--og-ink-on-paper);
+  border: 1px solid var(--og-ink-on-paper);
+}
+.button.play { min-width: 112px; }
+.button.play[aria-pressed="true"] { background: var(--og-ink-on-paper); }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 12px;
+}
+.tempo { display: flex; align-items: center; gap: 6px; }
+.tempo .step {
+  width: 44px; height: 44px;
+  font-size: 22px; font-weight: 700;
+  font-family: var(--og-font-heading);
+  color: var(--og-ink-on-paper);
+  background: var(--og-paper-alt);
+  border: 0; border-radius: 3px; cursor: pointer;
+}
+.tempo-value { font-family: var(--og-font-heading); font-weight: 700; color: var(--og-ink-on-paper); }
+.tempo-value input {
+  width: 64px; height: 44px;
+  font: inherit; font-size: 20px; text-align: center;
+  border: 1px solid var(--og-paper-line); border-radius: 3px;
+}
+.tempo-value span { font-size: 13px; color: var(--og-grey-mid); }
+
+.faders { display: grid; gap: 6px; margin-bottom: 12px; }
+.faders label {
+  display: grid;
+  grid-template-columns: 64px 1fr 32px;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--og-font-heading);
+  font-size: 14px; font-weight: 700;
+  color: var(--og-ink-on-paper);
+}
+.faders input[type="range"] { width: 100%; accent-color: var(--og-orange); height: 32px; }
+.faders output { text-align: right; color: var(--og-grey-mid); font-weight: 400; }
+
+.strokes { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; }
+.strokes label { font-family: var(--og-font-heading); font-size: 14px; color: var(--og-ink-on-paper); }
+.strokes input { accent-color: var(--og-orange); }
+
+.status {
+  font-family: var(--og-font-heading); font-weight: 700; font-size: 15px;
+  color: var(--og-orange); min-height: 22px; margin: 4px 0 0;
+}
+
+.music .count.now { fill: var(--og-orange); }
+
 .patterns {
   margin: 0;
   padding-left: 32px;

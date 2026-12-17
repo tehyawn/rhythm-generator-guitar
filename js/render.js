@@ -121,7 +121,7 @@ export function renderExercise(pieces, bars, { widthPx = 375, countsOn = true } 
           const c = counts[bar * BEATS_PER_BAR + beat];
           if (!c) continue;
           const x = xOf(beat * SLOTS_PER_BEAT, barX);
-          s += `<text class="count" x="${x}" y="${COUNT_Y}" text-anchor="middle" font-family="Roboto, sans-serif" ` +
+          s += `<text class="count" data-beat="${bar * BEATS_PER_BAR + beat}" x="${x}" y="${COUNT_Y}" text-anchor="middle" font-family="Roboto, sans-serif" ` +
                `font-size="${COUNT_SIZE}" font-weight="${c.rest ? 400 : 700}" fill="${c.rest ? MUTED : INK}">${c.text}</text>`;
         }
       }
