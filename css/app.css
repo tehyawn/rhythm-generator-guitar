@@ -168,3 +168,47 @@ p { margin: 0 0 12px; }
   font-size: 12px;
   color: var(--og-grey-mid);
 }
+
+/* Tasks 1.9 to 1.12: tempo row, chords, favourites, links */
+.tempo { margin: 16px 0 12px; }
+.tempo .choice-label { width: 64px; }
+.strokes select {
+  font-family: var(--og-font-heading); font-size: 14px;
+  height: 36px; margin-left: 6px;
+  border: 1px solid var(--og-paper-line); border-radius: 3px; background: #ffffff;
+}
+
+.chord-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.chord-fields label {
+  display: grid; gap: 4px; min-width: 0;
+  font-family: var(--og-font-heading); font-size: 13px; color: var(--og-grey-mid);
+}
+.chord-fields input {
+  width: 100%; min-width: 0;
+  height: 44px; padding: 0 10px;
+  font-family: var(--og-font-heading); font-size: 20px; font-weight: 700;
+  color: var(--og-ink-on-paper);
+  border: 1px solid var(--og-paper-line); border-radius: 3px;
+}
+.chord-fields input::placeholder { color: var(--og-grey-mid); font-weight: 400; }
+.chord-fields input.odd { border-color: var(--og-orange); }
+.warning { font-family: var(--og-font-heading); font-size: 14px; color: var(--og-ink-on-paper); min-height: 20px; margin-top: 10px; }
+
+.button.small { padding: 8px 12px; min-height: 40px; font-size: 14px; }
+.favourites { list-style: none; padding: 0; margin: 0; }
+.favourites li {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center;
+  padding: 12px 0; border-top: 1px solid var(--og-paper-line);
+}
+.fav-text { font-family: var(--og-font-heading); font-size: 15px; font-weight: 700; color: var(--og-ink-on-paper); }
+.fav-text .meta { display: block; font-weight: 400; margin: 2px 0 0; }
+
+.check summary {
+  font-family: var(--og-font-heading); font-weight: 700; font-size: 15px;
+  color: var(--og-ink-on-paper); cursor: pointer;
+}
+.check[open] summary { margin-bottom: 16px; }

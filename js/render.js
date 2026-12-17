@@ -20,10 +20,17 @@ const LINE_HEIGHT = 160; // one line of music, counts included
 const MID = STAFF_TOP + 2 * SPACE; // the middle staff line, where slashes sit
 const COUNT_Y = MID + 2 * SPACE + 40;
 const COUNT_SIZE = 26;
+const CHORD_ROOM = 40;   // extra room above the staff when chords are shown
+const CHORD_SIZE = 26;
 
 const INK = 'var(--og-ink-on-paper, #171717)';
 const LINE = 'var(--og-paper-line, #d8d4cb)';
 const MUTED = 'var(--og-grey-on-paper, #5f5f5b)';
+
+// Chords are typed by students, so they are escaped before going into the drawing.
+function escapeText(text) {
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
 
 // How many bars fit on one line at a given screen width, so the counts stay readable on a phone.
 export function barsPerLine(widthPx) {
@@ -98,7 +105,9 @@ export function beatCounts(pieces, bars) {
 
 // Draw a whole exercise. Returns SVG markup: one <svg> per line of music,
 // so lines can wrap and each scales to the full width of the page.
-export function renderExercise(pieces, bars, { widthPx = 375, countsOn = true } = {}) {
+export function renderExercise(pieces, bars, { widthPx = 375, countsOn = true, chords = [] } = {}) {
+  const hasChords = chords.some(c => c && c.trim());
+  const top = hasChords ? CHORD_ROOM : 0;
   const perLine = Math.min(barsPerLine(widthPx), bars);
   const counts = beatCounts(pieces, bars);
   let html = '';
@@ -126,10 +135,23 @@ export function renderExercise(pieces, bars, { widthPx = 375, countsOn = true } 
         }
       }
     }
+    if (hasChords) {
+      for (let b = 0; b < lineBars; b++) {
+        const barX = 4 + sigW + b * BAR_WIDTH;
+        const parts = (chords[first + b] || '').trim().split(/\s+/).filter(Boolean).slice(0, 2);
+        // One chord sits at beat 1; a second chord in the bar sits at beat 3 (spec 8).
+        parts.forEach((chord, i) => {
+          const x = xOf(i * 4, barX) - 10;
+          s += `<text class="chord" x="${x}" y="${-top + CHORD_SIZE + 4}" font-family="Roboto, sans-serif" ` +
+               `font-size="${CHORD_SIZE}" font-weight="700" fill="${INK}">${escapeText(chord)}</text>`;
+        });
+      }
+    }
     const label = counts.slice(first * BEATS_PER_BAR, (first + lineBars) * BEATS_PER_BAR)
       .map(c => c ? c.text : '').join(' ');
-    html += `<svg class="line" viewBox="0 0 ${width} ${LINE_HEIGHT}" xmlns="http://www.w3.org/2000/svg" ` +
-            `role="img" aria-label="Bars ${first + 1} to ${first + lineBars}: ${label}">${s}</svg>`;
+    const chordLabel = hasChords ? ` Chords: ${chords.slice(first, first + lineBars).map(c => c || '-').join(', ')}.` : '';
+    html += `<svg class="line" viewBox="0 ${-top} ${width} ${LINE_HEIGHT + top}" xmlns="http://www.w3.org/2000/svg" ` +
+            `role="img" aria-label="${escapeText(`Bars ${first + 1} to ${first + lineBars}: ${label}.${chordLabel}`)}">${s}</svg>`;
   }
   return html;
 }

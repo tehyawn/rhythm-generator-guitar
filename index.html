@@ -20,18 +20,19 @@
 
   <main class="page">
     <section class="card">
-      <p class="eyebrow">Phase 1 preview</p>
-      <h2>A generated exercise</h2>
-      <p>Press Play: one bar of count-in, then the exercise loops. Press New exercise for a fresh rhythm.</p>
-
       <div class="controls">
         <button type="button" class="button play" id="play" aria-pressed="false">Play</button>
         <button type="button" class="button quiet" id="new">New exercise</button>
-        <div class="tempo" role="group" aria-label="Tempo">
-          <button type="button" class="step" id="slower" aria-label="Slower">&minus;</button>
-          <label class="tempo-value"><input type="number" id="bpm" min="40" max="160" step="1" value="60" inputmode="numeric"> <span>BPM</span></label>
-          <button type="button" class="step" id="faster" aria-label="Faster">+</button>
-        </div>
+      </div>
+
+      <p class="status" id="status" aria-live="polite"></p>
+      <div id="exercise" class="music"></div>
+
+      <div class="tempo" role="group" aria-label="Tempo">
+        <span class="choice-label">Tempo</span>
+        <button type="button" class="step" id="slower" aria-label="Slower">&minus;</button>
+        <label class="tempo-value"><input type="number" id="bpm" min="40" max="160" step="1" value="60" inputmode="numeric" aria-label="Beats per minute"> <span>BPM</span></label>
+        <button type="button" class="step" id="faster" aria-label="Faster">+</button>
       </div>
 
       <div class="faders">
@@ -51,21 +52,44 @@
         <label><input type="radio" name="stroke" value="open"> Open strokes</label>
       </div>
 
-      <p class="status" id="status" aria-live="polite"></p>
-      <div id="exercise" class="music"></div>
-      <p class="meta" id="exercise-meta"></p>
+      <div class="strokes">
+        <label><input type="checkbox" id="counts" checked> Show counts</label>
+        <label>Count-in
+          <select id="countIn">
+            <option value="0">None</option>
+            <option value="1" selected>1 bar</option>
+            <option value="2">2 bars</option>
+          </select>
+        </label>
+      </div>
     </section>
 
     <section class="card">
-      <p class="eyebrow">Check</p>
-      <h2>The 16 one-bar patterns</h2>
-      <p>In the course's order. Each should match the charts in Module 1.</p>
-      <ol class="patterns" id="patterns"></ol>
+      <h2>Chords</h2>
+      <p>Type a chord over each bar, such as Em or G. For two chords in a bar, leave a space: F Ab. An empty bar keeps the chord before it. New exercise keeps your chords.</p>
+      <div class="chord-fields" id="chord-fields"></div>
+      <p class="warning" id="chord-warning" aria-live="polite"></p>
     </section>
+
+    <section class="card">
+      <div class="controls">
+        <button type="button" class="button quiet" id="save" aria-pressed="false">Save to favourites</button>
+        <button type="button" class="button quiet" id="copy">Copy link</button>
+      </div>
+      <p class="meta" id="link-note" aria-live="polite"></p>
+      <h2>Favourites</h2>
+      <p id="fav-empty">Save rhythms you like, and they stay here on this device.</p>
+      <ul class="favourites" id="favourites"></ul>
+    </section>
+
+    <details class="card check">
+      <summary>Check: the 16 one-bar patterns of Module 1</summary>
+      <ol class="patterns" id="patterns"></ol>
+    </details>
   </main>
 
   <footer class="foot">
-    <span id="build">Build</span>
+    <span id="build">Build</span> · <span id="exercise-meta"></span>
   </footer>
 
   <script type="module" src="js/main.js"></script>
