@@ -1,14 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Heebo:wght@300;400;500;700&display=swap");
-/* Objective Guitar uses two Google-hosted families: Roboto for headings/UI, Heebo for body copy.
+/* Self-hosted in this app (fonts in css/assets/fonts/, Roboto and Heebo under the SIL Open Font Licence).
+   Design system note: Objective Guitar uses two Google-hosted families: Roboto for headings/UI, Heebo for body copy.
    Both are loaded from the Google Fonts CDN above, matching the live WordPress site.
    To self-host, drop the .woff2 files in assets/fonts/ and replace the @import with the
    @font-face blocks below (kept commented so the token closure still declares one source of truth). */
 
-/* @font-face{font-family:"Roboto";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/roboto-400.woff2") format("woff2")}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/roboto-400.woff2") format("woff2")}
 @font-face{font-family:"Roboto";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/roboto-700.woff2") format("woff2")}
 @font-face{font-family:"Roboto";font-style:normal;font-weight:900;font-display:swap;src:url("../assets/fonts/roboto-900.woff2") format("woff2")}
 @font-face{font-family:"Heebo";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/heebo-400.woff2") format("woff2")}
-@font-face{font-family:"Heebo";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/heebo-700.woff2") format("woff2")} */
+@font-face{font-family:"Heebo";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/heebo-700.woff2") format("woff2")}
 
 :root{
   --og-font-heading:"Roboto",Helvetica,Arial,sans-serif;

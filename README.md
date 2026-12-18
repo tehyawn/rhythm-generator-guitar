@@ -9,6 +9,7 @@ What the app must do is set out in the generator spec, and the order it is built
 - Plain HTML, CSS and JavaScript. No build step and nothing to install.
 - A static site, so it can be hosted anywhere. Test builds go on GitHub Pages.
 - Colours and fonts come from the Objective Guitar design system, copied into `css/tokens/`. Change them there, not in `css/app.css`.
+- Roboto and Heebo are bundled in `css/assets/fonts/` (SIL Open Font Licence), using the design system's self-hosted font option, so the app needs no outside font service.
 
 ## Folders
 
