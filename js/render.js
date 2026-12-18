@@ -4,8 +4,8 @@
 // slashes with stems on the middle line of a five-line staff, rests in their standard shapes,
 // and the counts underneath ("1", "(2)" for a rest).
 //
-// Phase 1 draws what Module 1 needs: quarter notes and quarter rests.
-// Later phases add hollow heads, flags, beams, ties and dots here. A symbol this file
+// Phase 1 draws quarter notes and rests (Module 1); Phase 2 adds half and whole notes and rests
+// (Module 2). Later phases add flags, beams, ties and dots here. A symbol this file
 // cannot draw yet is refused with a clear error rather than drawn wrongly.
 
 import { SLOTS_PER_BAR, SLOTS_PER_BEAT, BEATS_PER_BAR } from './rhythm.js';
@@ -80,11 +80,37 @@ function quarterRest(x) {
   return `<path d="${d}" transform="translate(${x},${MID})" fill="${INK}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
 }
 
+// A hollow slash notehead: half notes (with a stem) and whole notes (without).
+function hollowNote(x, stem) {
+  const w = 11, h = SPACE;
+  let s = `<polygon class="hollow" points="${x - w},${MID + h} ${x + 1},${MID + h} ${x + w},${MID - h} ${x - 1},${MID - h}" ` +
+          `fill="#ffffff" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  if (stem) s += `<line x1="${x + w - 1}" y1="${MID - h + 1}" x2="${x + w - 1}" y2="${MID - h - 34}" stroke="${INK}" stroke-width="2.5"/>`;
+  return s;
+}
+
+// A half rest sits on top of the middle line; a whole rest hangs below the fourth line.
+function halfRest(x) {
+  return `<rect class="half-rest" x="${x - 9}" y="${MID - 6}" width="18" height="6" fill="${INK}"/>`;
+}
+function wholeRest(x) {
+  return `<rect class="whole-rest" x="${x - 9}" y="${MID - SPACE}" width="18" height="6" fill="${INK}"/>`;
+}
+
 function drawSymbol(piece, barX) {
   const x = xOf(piece.start % SLOTS_PER_BAR, barX);
-  if (piece.symbol === 'quarter' && piece.kind === 'note') return quarterNote(x);
-  if (piece.symbol === 'quarter' && piece.kind === 'rest') return quarterRest(x);
-  throw new Error(`Drawing a ${piece.symbol} ${piece.kind} is not built yet (it arrives in a later phase)`);
+  const what = `${piece.symbol} ${piece.kind}`;
+  switch (what) {
+    case 'quarter note': return quarterNote(x);
+    case 'quarter rest': return quarterRest(x);
+    case 'half note': return hollowNote(x, true);
+    case 'whole note': return hollowNote(x, false);
+    case 'half rest': return halfRest(x);
+    // A whole rest fills the bar, so it is drawn in the middle of the bar.
+    case 'whole rest': return wholeRest(barX + BAR_WIDTH / 2);
+    default:
+      throw new Error(`Drawing a ${what} is not built yet (it arrives in a later phase)`);
+  }
 }
 
 // The counts under each beat: the beat number where a note starts, the number in brackets where a rest falls.
@@ -98,6 +124,8 @@ export function beatCounts(pieces, bars) {
       const number = (beat % BEATS_PER_BAR) + 1;
       if (p.kind === 'rest') counts[beat] = { text: `(${number})`, rest: true };
       else if (s === p.start) counts[beat] = { text: `${number}`, rest: false };
+      // A beat a note rings through is still counted, in a lighter style: "1 2" for a half note.
+      else counts[beat] = { text: `${number}`, rest: false, held: true };
     }
   }
   return counts;
@@ -131,7 +159,7 @@ export function renderExercise(pieces, bars, { widthPx = 375, countsOn = true, c
           if (!c) continue;
           const x = xOf(beat * SLOTS_PER_BEAT, barX);
           s += `<text class="count" data-beat="${bar * BEATS_PER_BAR + beat}" x="${x}" y="${COUNT_Y}" text-anchor="middle" font-family="Roboto, sans-serif" ` +
-               `font-size="${COUNT_SIZE}" font-weight="${c.rest ? 400 : 700}" fill="${c.rest ? MUTED : INK}">${c.text}</text>`;
+               `font-size="${COUNT_SIZE}" font-weight="${c.rest || c.held ? 400 : 700}" fill="${c.rest || c.held ? MUTED : INK}">${c.text}</text>`;
         }
       }
     }

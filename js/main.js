@@ -11,7 +11,7 @@ import { parseSettings, toQuery, presetForStroke } from './settings.js';
 import { parseBar, fitChords, carriedChords } from './chords.js';
 import { loadFavourites, addFavourite, removeFavourite, isFavourite } from './favourites.js';
 
-const BUILD = 'Phase 1 - tasks 1.1 to 1.12';
+const BUILD = 'Phase 2 - Module 2 rhythms';
 
 // The 16 one-bar patterns, in the course's order. N = note, R = rest.
 const SIXTEEN = ['NNNN', 'RNNN', 'RRNN', 'RRRN', 'NRRR', 'NNRR', 'NNNR', 'NRNN',
@@ -52,6 +52,7 @@ function showControls() {
   $('rhythm').value = s.rhythm; $('rhythm-out').textContent = s.rhythm;
   for (const r of document.querySelectorAll('input[name="bars"]')) r.checked = Number(r.value) === s.bars;
   for (const r of document.querySelectorAll('input[name="stroke"]')) r.checked = r.value === s.stroke;
+  $('rhythms').value = s.preset.startsWith('quarters') ? 'quarters' : s.preset;
   $('counts').checked = s.counts;
   $('countIn').value = String(s.countIn);
   player.setTempo(s.bpm);
@@ -187,6 +188,13 @@ for (const r of document.querySelectorAll('input[name="stroke"]')) {
     syncAddress();
   });
 }
+
+// Choosing the rhythms switches preset; the preset sets its own defaults for all-rest bars.
+$('rhythms').addEventListener('change', e => {
+  s.preset = e.target.value === 'quarters' ? presetForStroke('quarters', s.stroke) : e.target.value;
+  s.restBars = PRESETS[s.preset].restBars;
+  refresh(true);
+});
 
 $('counts').addEventListener('change', e => { s.counts = e.target.checked; refresh(false); });
 $('countIn').addEventListener('change', e => { s.countIn = Number(e.target.value); refresh(false); });

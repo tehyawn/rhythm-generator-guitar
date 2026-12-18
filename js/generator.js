@@ -18,7 +18,53 @@ export const BEAT_OPTIONS = {
 export const PRESETS = {
   quarters:        { options: [1, 2], stroke: 'muted', restBars: true, symbols: 'module1' },
   'quarters-open': { options: [1, 2], stroke: 'open',  restBars: true, symbols: 'module1' },
+  // Module 2: whole bars, half values on beats 1 and 3, and quarter notes and rests.
+  // Open strokes by default, since Module 2 is about letting notes ring for their full length.
+  'long-values':   { options: [1, 2], long: true, stroke: 'open', restBars: false, symbols: 'module2' },
 };
+
+// Long values (Module 2). Each token is one written value: W/w whole note/rest, H/h half, Q/q quarter.
+export const LONG_VALUES = {
+  W: ['note', 8], w: ['rest', 8],
+  H: ['note', 4], h: ['rest', 4],
+  Q: ['note', 2], q: ['rest', 2],
+};
+// How often each shape is picked. A bar is a whole value 15% of the time; otherwise each half
+// of the bar is a half value 45% of the time, or two beats of quarter notes and rests.
+const CHANCE = { wholeBar: 0.15, halfValue: 0.45, noteNotRest: 0.75 };
+
+// One bar of long values. Halves only ever start on beat 1 or beat 3, and wholes fill the bar,
+// so Module 2 exercises never need a tie (spec 3, Module 2 placement).
+function longBar(random) {
+  if (random() < CHANCE.wholeBar) return [random() < CHANCE.noteNotRest ? 'W' : 'w'];
+  const bar = [];
+  for (let half = 0; half < 2; half++) {
+    if (random() < CHANCE.halfValue) bar.push(random() < CHANCE.noteNotRest ? 'H' : 'h');
+    else for (let beat = 0; beat < 2; beat++) bar.push(random() < 0.5 ? 'Q' : 'q');
+  }
+  return bar;
+}
+
+export function tokensToSounds(bars) {
+  const sounds = [];
+  let pos = 0;
+  for (const bar of bars) {
+    for (const t of bar) {
+      const [kind, length] = LONG_VALUES[t];
+      sounds.push(kind === 'note' ? note(pos, length) : rest(pos, length));
+      pos += length;
+    }
+  }
+  return joinRests(sounds);
+}
+
+function longPassesGuardRails(barTokens, allowRestBars) {
+  const all = barTokens.flat();
+  if (LONG_VALUES[all[0]][0] !== 'note') return false;                 // starts with a note
+  if (all.every(t => t === all[0])) return false;                      // not all one value
+  if (!allowRestBars && barTokens.some(bar => bar.every(t => LONG_VALUES[t][0] === 'rest'))) return false;
+  return true;
+}
 
 // A small, well-known seeded random number generator (mulberry32).
 // Returns a function that gives numbers from 0 (inclusive) to 1 (exclusive).
@@ -46,6 +92,17 @@ export function generate({ preset = 'quarters', bars = 2, seed = newSeed(), rest
   if (![2, 4, 8].includes(bars)) throw new Error(`Bars must be 2, 4 or 8, not ${bars}`);
   const allowRestBars = restBars ?? p.restBars;
   const random = seededRandom(seed);
+
+  if (p.long) {
+    for (let attempt = 0; attempt < 1000; attempt++) {
+      const barTokens = [];
+      for (let b = 0; b < bars; b++) barTokens.push(longBar(random));
+      if (longPassesGuardRails(barTokens, allowRestBars)) {
+        return { preset, bars, seed, picks: barTokens, sounds: tokensToSounds(barTokens) };
+      }
+    }
+    throw new Error('Could not build an exercise that passes the guard rails');
+  }
 
   for (let attempt = 0; attempt < 1000; attempt++) {
     const picks = [];

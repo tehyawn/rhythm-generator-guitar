@@ -58,6 +58,6 @@ test('counts can be switched off', () => {
 });
 
 test('symbols from later phases are refused rather than drawn wrongly', () => {
-  const half = writeRhythm([note(0, 4), note(4, 4)], SYMBOL_SETS.module2);
-  assert.throws(() => renderExercise(half, 1), /not built yet/);
+  const eighths = writeRhythm([note(0, 1), note(1, 1), note(2, 6)], SYMBOL_SETS.module3);
+  assert.throws(() => renderExercise(eighths, 1), /not built yet/);
 });
