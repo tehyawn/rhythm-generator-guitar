@@ -40,10 +40,18 @@ test('the Module 1 presets only use quarter notes and quarter rests', () => {
   }
 });
 
-test('guard rail: the first sound is always a note', () => {
+test('an exercise can start with a rest, or a whole bar of rests', () => {
+  const firsts = new Set(), firstBars = new Set();
   for (let seed = 1; seed <= 300; seed++) {
-    assert.equal(generate({ preset: 'quarters', bars: 2, seed }).sounds[0].kind, 'note');
+    const ex = generate({ preset: 'quarters', bars: 2, seed });
+    firsts.add(ex.sounds[0].kind);
+    firstBars.add(ex.picks.slice(0, 4).join(''));
   }
+  assert.ok(firsts.has('rest'));
+  assert.ok(firstBars.has('2222'), 'pattern 16 turns up as the first bar');
+  const long = new Set();
+  for (let seed = 1; seed <= 300; seed++) long.add(generate({ preset: 'long-values', bars: 2, seed }).sounds[0].kind);
+  assert.ok(long.has('rest'));
 });
 
 test('guard rail: no exercise is made entirely of one option', () => {

@@ -67,7 +67,6 @@ export function tokensToSounds(bars) {
 
 function longPassesGuardRails(barTokens, allowRestBars) {
   const all = barTokens.flat();
-  if (LONG_VALUES[all[0]][0] !== 'note') return false;                 // starts with a note
   if (all.every(t => t === all[0])) return false;                      // not all one value
   if (!allowRestBars && barTokens.some(bar => bar.every(t => LONG_VALUES[t][0] === 'rest'))) return false;
   return true;
@@ -144,8 +143,6 @@ export function picksToSounds(picks) {
 }
 
 function passesGuardRails(picks, bars, allowRestBars) {
-  // The first sound of an exercise is a note.
-  if (BEAT_OPTIONS[picks[0]][0][0] !== 'note') return false;
   // No exercise made entirely of one option.
   if (picks.every(o => o === picks[0])) return false;
   // No bar made entirely of rests, unless the preset allows it.

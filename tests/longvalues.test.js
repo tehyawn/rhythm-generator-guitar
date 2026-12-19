@@ -43,11 +43,9 @@ test('long-values: every value appears across many exercises', () => {
   for (const v of ['whole note', 'whole rest', 'half note', 'half rest', 'quarter note', 'quarter rest']) assert.ok(seen.has(v), v);
 });
 
-test('long-values: starts with a note, and the restBars=off override still works', () => {
+test('long-values: the restBars=off override still works', () => {
   for (let seed = 1; seed <= 300; seed++) {
-    assert.equal(generate({ preset: 'long-values', bars: 8, seed }).sounds[0].kind, 'note');
     const ex = generate({ preset: 'long-values', bars: 8, seed, restBars: false });
-    assert.equal(ex.sounds[0].kind, 'note');
     for (let b = 0; b < 8; b++) {
       const inBar = ex.sounds.filter(s => s.kind === 'note' && s.start >= b * 8 && s.start < b * 8 + 8);
       assert.ok(inBar.length > 0, `seed ${seed}, bar ${b + 1} is all rests`);
