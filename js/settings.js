@@ -8,7 +8,7 @@
 //
 // These parameter names are permanent once Module 1 is published: rename nothing after that.
 
-import { PRESETS, newSeed } from './generator.js';
+import { PRESETS, newSeed, hasPatterns } from './generator.js';
 import { clampTempo, TEMPO_MIN, TEMPO_MAX } from './audio.js';
 import { parseChordParam, chordsToParam } from './chords.js';
 
@@ -61,6 +61,7 @@ export function parseSettings(query = '') {
     ties: pick(oneOf(q.get('ties'), ['off', 'bar', 'across']), 'off'),
     tieRate: pick(intIn(q.get('tieRate'), 0, 100), base.tieRate),
     restBars: pick(onOff(q.get('restBars')), base.restBars),
+    pattern: hasPatterns(preset) ? pick(intIn(q.get('pattern'), 1, 16), 0) : 0,
     counts: pick(onOff(q.get('counts')), base.counts),
     strums: pick(onOff(q.get('strums')), base.strums),
     countIn: pick(intIn(q.get('countIn'), 0, 2), base.countIn),
@@ -86,7 +87,9 @@ export function toQuery(s) {
   if (s.countIn !== base.countIn) q.set('countIn', s.countIn);
   const chords = chordsToParam(s.chords);
   if (chords) q.set('chords', chords);
-  q.set('seed', s.seed);
+  // A pattern link needs no seed: the pattern is the exercise.
+  if (s.pattern) q.set('pattern', s.pattern);
+  else q.set('seed', s.seed);
   return '?' + q.toString().replace(/%7C/g, '|');
 }
 

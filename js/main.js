@@ -2,8 +2,8 @@
 // Everything the student sets is kept in one settings object, which is also written to the
 // address, so the page's own link always reopens exactly what is on screen (tasks 1.9, 1.10).
 
-import { generate, PRESETS, newSeed } from './generator.js';
-import { note, rest, joinRests, toCounts } from './rhythm.js';
+import { generate, PRESETS, newSeed, SIXTEEN, hasPatterns } from './generator.js';
+import { note, rest, joinRests } from './rhythm.js';
 import { writeRhythm, SYMBOL_SETS } from './notation.js';
 import { renderExercise } from './render.js';
 import { Player, buildTimeline, clampTempo } from './audio.js';
@@ -11,11 +11,10 @@ import { parseSettings, toQuery, presetForStroke } from './settings.js';
 import { parseBar, fitChords, carriedChords } from './chords.js';
 import { loadFavourites, addFavourite, removeFavourite, isFavourite } from './favourites.js';
 
-const BUILD = 'Phase 2 - Module 2 rhythms';
+const BUILD = 'Phase 2 - Module 2 rhythms, the 16 patterns';
 
-// The 16 one-bar patterns, in the course's order. N = note, R = rest.
-const SIXTEEN = ['NNNN', 'RNNN', 'RRNN', 'RRRN', 'NRRR', 'NNRR', 'NNNR', 'NRNN',
-                 'NNRN', 'RNNR', 'NRRN', 'RNRR', 'RRNR', 'RNRN', 'NRNR', 'RRRR'];
+const RHYTHM_NAMES = { quarters: 'Quarter notes and rests', 'quarters-open': 'Quarter notes and rests',
+                       'long-values': 'Half and whole notes' };
 
 const $ = id => document.getElementById(id);
 const player = new Player();
@@ -38,11 +37,12 @@ function syncAddress() {
 // --- Showing the exercise -------------------------------------------------------------------
 
 function showExercise() {
-  exercise = generate({ preset: s.preset, bars: s.bars, seed: s.seed, restBars: s.restBars });
+  exercise = generate({ preset: s.preset, bars: s.bars, seed: s.seed, restBars: s.restBars, pattern: s.pattern });
   const box = $('exercise');
   box.innerHTML = renderExercise(writeRhythm(exercise.sounds, symbols()), exercise.bars,
     { widthPx: width(box), countsOn: s.counts, chords: s.chords });
-  $('exercise-meta').textContent = `Seed ${s.seed}`;
+  $('exercise-meta').textContent = s.pattern ? `Pattern ${s.pattern}` : `Seed ${s.seed}`;
+  showPatternRow();
   syncAddress();
 }
 
@@ -148,7 +148,22 @@ function refresh(newRhythm) {
   if (wasPlaying) start();
 }
 
-$('new').addEventListener('click', () => refresh(true));
+$('new').addEventListener('click', () => { s.pattern = 0; refresh(true); });
+
+// --- One of the 16 patterns (Module 1 presets) --------------------------------------------------
+
+function showPatternRow() {
+  $('pattern-row').hidden = !hasPatterns(s.preset);
+  $('pattern').value = String(s.pattern);
+  $('prev-pattern').hidden = $('next-pattern').hidden = !s.pattern;
+  $('prev-pattern').disabled = s.pattern <= 1;
+  $('next-pattern').disabled = s.pattern >= 16;
+}
+for (let i = 1; i <= 16; i++) $('pattern').add(new Option(`Pattern ${i}`, String(i)));
+function setPattern(n) { s.pattern = Math.max(0, Math.min(16, n)); refresh(false); }
+$('pattern').addEventListener('change', e => setPattern(Number(e.target.value)));
+$('prev-pattern').addEventListener('click', () => setPattern(s.pattern - 1));
+$('next-pattern').addEventListener('click', () => setPattern(s.pattern + 1));
 
 // --- Settings --------------------------------------------------------------------------------
 
@@ -193,6 +208,7 @@ for (const r of document.querySelectorAll('input[name="stroke"]')) {
 $('rhythms').addEventListener('change', e => {
   s.preset = e.target.value === 'quarters' ? presetForStroke('quarters', s.stroke) : e.target.value;
   s.restBars = PRESETS[s.preset].restBars;
+  if (!hasPatterns(s.preset)) s.pattern = 0;
   refresh(true);
 });
 
@@ -217,7 +233,7 @@ function showFavourites() {
     const li = document.createElement('li');
     const text = document.createElement('div');
     text.className = 'fav-text';
-    text.textContent = f.counts;
+    text.textContent = settings.pattern ? `Pattern ${settings.pattern}` : (RHYTHM_NAMES[settings.preset] || 'Rhythm');
     const chords = settings.chords.filter(Boolean).join(' | ');
     const meta = document.createElement('span');
     meta.className = 'meta';
@@ -228,7 +244,7 @@ function showFavourites() {
     open.addEventListener('click', () => openSettings(f.query));
     const del = document.createElement('button');
     del.type = 'button'; del.className = 'button quiet small'; del.textContent = 'Remove';
-    del.setAttribute('aria-label', `Remove ${f.counts}`);
+    del.setAttribute('aria-label', `Remove ${text.firstChild.textContent}`);
     del.addEventListener('click', () => { removeFavourite(f.id); showFavourites(); updateSaveButton(); });
     li.append(text, open, del);
     ul.appendChild(li);
@@ -247,7 +263,7 @@ function openSettings(q) {
 
 $('save').addEventListener('click', () => {
   if (isFavourite(query())) return;
-  const saved = addFavourite({ query: query(), counts: toCounts(exercise.sounds, exercise.bars) });
+  const saved = addFavourite({ query: query() });
   $('link-note').textContent = saved ? 'Saved on this device.' : 'This browser is not letting the page save. Try Copy link instead.';
   showFavourites();
   updateSaveButton();

@@ -54,7 +54,7 @@ export function checkRhythm(sounds, bars) {
 }
 
 // Write a rhythm as counts, e.g. "1 (2) 3 4 | ...". A count in brackets is a rest.
-// Used in tests and for checking by eye. Only beat starts are labelled.
+// Used only in tests and for checking by eye: students never see this text. Only beat starts are labelled.
 export function toCounts(sounds, bars) {
   const slots = new Array(bars * SLOTS_PER_BAR).fill(null);
   for (const s of sounds) {

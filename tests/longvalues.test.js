@@ -43,9 +43,10 @@ test('long-values: every value appears across many exercises', () => {
   for (const v of ['whole note', 'whole rest', 'half note', 'half rest', 'quarter note', 'quarter rest']) assert.ok(seen.has(v), v);
 });
 
-test('long-values: starts with a note and has no all-rest bar unless asked', () => {
+test('long-values: starts with a note, and the restBars=off override still works', () => {
   for (let seed = 1; seed <= 300; seed++) {
-    const ex = generate({ preset: 'long-values', bars: 8, seed });
+    assert.equal(generate({ preset: 'long-values', bars: 8, seed }).sounds[0].kind, 'note');
+    const ex = generate({ preset: 'long-values', bars: 8, seed, restBars: false });
     assert.equal(ex.sounds[0].kind, 'note');
     for (let b = 0; b < 8; b++) {
       const inBar = ex.sounds.filter(s => s.kind === 'note' && s.start >= b * 8 && s.start < b * 8 + 8);
@@ -73,12 +74,12 @@ test('half and whole rests are drawn', () => {
 
 test('beats a note rings through are counted in a lighter style', () => {
   const counts = beatCounts(writeRhythm([note(0, 4), rest(4, 2), note(6, 2)], SYMBOL_SETS.module2), 1);
-  assert.deepEqual(counts.map(c => c.text), ['1', '2', '(3)', '4']);
+  assert.deepEqual(counts.map(c => c.text), ['1', '2', '3', '4']);
   assert.deepEqual(counts.map(c => !!c.held), [false, true, false, false]);
 });
 
 test('the long-values link opens with open strokes, and stays short', () => {
   const s = parseSettings('?preset=long-values&seed=3');
-  assert.deepEqual([s.stroke, s.restBars], ['open', false]);
+  assert.deepEqual([s.stroke, s.restBars], ['open', true]);
   assert.equal(toQuery(s), '?preset=long-values&seed=3');
 });

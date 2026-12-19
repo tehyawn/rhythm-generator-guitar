@@ -22,13 +22,13 @@ for (const pattern of SIXTEEN) {
     const rests = (svg.match(/<path /g) || []).length;
     assert.equal(notes, [...pattern].filter(c => c === 'N').length, 'notes');
     assert.equal(rests, [...pattern].filter(c => c === 'R').length, 'rests');
-    const expected = [...pattern].map((c, i) => (c === 'N' ? `${i + 1}` : `(${i + 1})`)).join(' ');
+    const expected = '1 2 3 4'; // every beat counted, no brackets
     assert.equal(countsOf(pattern), expected);
   });
 }
 
 test('the all-rest bar is counted on every beat', () => {
-  assert.equal(countsOf('RRRR'), '(1) (2) (3) (4)');
+  assert.equal(countsOf('RRRR'), '1 2 3 4');
 });
 
 test('a phone shows 2 bars per line, a wide screen 4', () => {

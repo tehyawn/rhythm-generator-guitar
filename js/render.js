@@ -113,7 +113,8 @@ function drawSymbol(piece, barX) {
   }
 }
 
-// The counts under each beat: the beat number where a note starts, the number in brackets where a rest falls.
+// The counts under each beat. Every beat is counted with its number, with no brackets: a beat
+// where a note starts is bold, and a beat that is held or rested is in lighter grey.
 export function beatCounts(pieces, bars) {
   const counts = [];
   for (let i = 0; i < bars * BEATS_PER_BAR; i++) counts.push(null);
@@ -122,7 +123,7 @@ export function beatCounts(pieces, bars) {
       if (s % SLOTS_PER_BEAT !== 0) continue;
       const beat = s / SLOTS_PER_BEAT;
       const number = (beat % BEATS_PER_BAR) + 1;
-      if (p.kind === 'rest') counts[beat] = { text: `(${number})`, rest: true };
+      if (p.kind === 'rest') counts[beat] = { text: `${number}`, rest: true };
       else if (s === p.start) counts[beat] = { text: `${number}`, rest: false };
       // A beat a note rings through is still counted, in a lighter style: "1 2" for a half note.
       else counts[beat] = { text: `${number}`, rest: false, held: true };

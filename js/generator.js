@@ -20,8 +20,15 @@ export const PRESETS = {
   'quarters-open': { options: [1, 2], stroke: 'open',  restBars: true, symbols: 'module1' },
   // Module 2: whole bars, half values on beats 1 and 3, and quarter notes and rests.
   // Open strokes by default, since Module 2 is about letting notes ring for their full length.
-  'long-values':   { options: [1, 2], long: true, stroke: 'open', restBars: false, symbols: 'module2' },
+  'long-values':   { options: [1, 2], long: true, stroke: 'open', restBars: true, symbols: 'module2' },
 };
+
+// The 16 one-bar patterns of Module 1, in the course's order. N = note, R = rest.
+export const SIXTEEN = ['NNNN', 'RNNN', 'RRNN', 'RRRN', 'NRRR', 'NNRR', 'NNNR', 'NRNN',
+                        'NNRN', 'RNNR', 'NRRN', 'RNRR', 'RRNR', 'RNRN', 'NRNR', 'RRRR'];
+
+// Presets that can show one of the 16 patterns instead of a generated exercise.
+export const hasPatterns = preset => preset === 'quarters' || preset === 'quarters-open';
 
 // Long values (Module 2). Each token is one written value: W/w whole note/rest, H/h half, Q/q quarter.
 export const LONG_VALUES = {
@@ -86,12 +93,19 @@ export function newSeed() {
 // Picks one beat option per beat, then checks the guard rails (spec 5).
 // If a guard rail fails, it picks again from the same random sequence, so a seed still
 // always gives the same exercise.
-export function generate({ preset = 'quarters', bars = 2, seed = newSeed(), restBars } = {}) {
+export function generate({ preset = 'quarters', bars = 2, seed = newSeed(), restBars, pattern = 0 } = {}) {
   const p = PRESETS[preset];
   if (!p) throw new Error(`Unknown preset: ${preset}`);
   if (![2, 4, 8].includes(bars)) throw new Error(`Bars must be 2, 4 or 8, not ${bars}`);
   const allowRestBars = restBars ?? p.restBars;
   const random = seededRandom(seed);
+
+  // One of the 16 patterns, repeated in every bar (Module 1 presets only).
+  if (pattern && hasPatterns(preset)) {
+    const one = [...SIXTEEN[pattern - 1]].map(c => (c === 'N' ? 1 : 2));
+    const picks = Array.from({ length: bars }, () => one).flat();
+    return { preset, bars, seed, pattern, picks, sounds: picksToSounds(picks) };
+  }
 
   if (p.long) {
     for (let attempt = 0; attempt < 1000; attempt++) {

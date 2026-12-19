@@ -212,3 +212,12 @@ p { margin: 0 0 12px; }
   color: var(--og-ink-on-paper); cursor: pointer;
 }
 .check[open] summary { margin-bottom: 16px; }
+
+/* One of the 16 patterns (Module 1) */
+.pattern-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin: 4px 0 12px; }
+.pattern-row[hidden], .pattern-row [hidden] { display: none; }
+.pattern-row label { font-family: var(--og-font-heading); font-size: 14px; color: var(--og-ink-on-paper); }
+.pattern-row select { display: block; margin-top: 4px; height: 40px; font-family: var(--og-font-heading); font-size: 16px;
+  border: 1px solid var(--og-paper-line); border-radius: 3px; background: #ffffff; }
+.pattern-row select { width: 128px; }
+.pattern-row .button:disabled { opacity: 0.4; cursor: default; }
