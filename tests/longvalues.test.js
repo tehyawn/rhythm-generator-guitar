@@ -81,3 +81,15 @@ test('the long-values link opens with open strokes, and stays short', () => {
   assert.deepEqual([s.stroke, s.restBars], ['open', true]);
   assert.equal(toQuery(s), '?preset=long-values&seed=3');
 });
+
+test('all 26 Module 2 bars are equally likely, and silence is written as a whole rest', () => {
+  const n = {};
+  for (let seed = 1; seed <= 5200; seed++) {
+    const bar = generate({ preset: 'long-values', bars: 2, seed }).picks[0].join('');
+    n[bar] = (n[bar] || 0) + 1;
+  }
+  assert.equal(Object.keys(n).length, 26);
+  for (const c of Object.values(n)) assert.ok(c > 130 && c < 280, `count ${c}`);
+  const silent = writeRhythm(joinRests([rest(0, 4), rest(4, 4), note(8, 8)]), SYMBOL_SETS.module2);
+  assert.equal(describe(silent), 'w W');
+});

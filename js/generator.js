@@ -36,20 +36,19 @@ export const LONG_VALUES = {
   H: ['note', 4], h: ['rest', 4],
   Q: ['note', 2], q: ['rest', 2],
 };
-// How often each shape is picked. A bar is a whole value 15% of the time; otherwise each half
-// of the bar is a half value 45% of the time, or two beats of quarter notes and rests.
-const CHANCE = { wholeBar: 0.15, halfValue: 0.45, noteNotRest: 0.75 };
+// Every different-sounding half bar in Module 2. Two beats of silence sound the same however
+// they are written, so they appear once (as h); the renderer decides how to write them.
+const LONG_HALVES = [['H'], ['h'], ['Q', 'Q'], ['Q', 'q'], ['q', 'Q']];
 
 // One bar of long values. Halves only ever start on beat 1 or beat 3, and wholes fill the bar,
 // so Module 2 exercises never need a tie (spec 3, Module 2 placement).
+// All 26 different bars are equally likely: a whole note, or any half followed by any half
+// (a whole bar of silence is h h, written as a whole rest).
 function longBar(random) {
-  if (random() < CHANCE.wholeBar) return [random() < CHANCE.noteNotRest ? 'W' : 'w'];
-  const bar = [];
-  for (let half = 0; half < 2; half++) {
-    if (random() < CHANCE.halfValue) bar.push(random() < CHANCE.noteNotRest ? 'H' : 'h');
-    else for (let beat = 0; beat < 2; beat++) bar.push(random() < 0.5 ? 'Q' : 'q');
-  }
-  return bar;
+  const pick = Math.floor(random() * (1 + LONG_HALVES.length ** 2));
+  if (pick === 0) return ['W'];
+  const i = pick - 1;
+  return [...LONG_HALVES[Math.floor(i / LONG_HALVES.length)], ...LONG_HALVES[i % LONG_HALVES.length]];
 }
 
 export function tokensToSounds(bars) {
@@ -66,8 +65,6 @@ export function tokensToSounds(bars) {
 }
 
 function longPassesGuardRails(barTokens, allowRestBars) {
-  const all = barTokens.flat();
-  if (all.every(t => t === all[0])) return false;                      // not all one value
   if (!allowRestBars && barTokens.some(bar => bar.every(t => LONG_VALUES[t][0] === 'rest'))) return false;
   return true;
 }
@@ -143,8 +140,6 @@ export function picksToSounds(picks) {
 }
 
 function passesGuardRails(picks, bars, allowRestBars) {
-  // No exercise made entirely of one option.
-  if (picks.every(o => o === picks[0])) return false;
   // No bar made entirely of rests, unless the preset allows it.
   if (!allowRestBars) {
     for (let b = 0; b < bars; b++) {

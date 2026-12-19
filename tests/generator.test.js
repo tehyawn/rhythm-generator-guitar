@@ -54,11 +54,24 @@ test('an exercise can start with a rest, or a whole bar of rests', () => {
   assert.ok(long.has('rest'));
 });
 
-test('guard rail: no exercise is made entirely of one option', () => {
-  for (let seed = 1; seed <= 300; seed++) {
+test('no exceptions: an exercise can be all notes or all rests', () => {
+  const kinds = new Set();
+  for (let seed = 1; seed <= 3000; seed++) {
     const { picks } = generate({ preset: 'quarters', bars: 2, seed });
-    assert.ok(picks.some(o => o !== picks[0]), `seed ${seed}`);
+    if (picks.every(o => o === picks[0])) kinds.add(picks[0]);
   }
+  assert.deepEqual([...kinds].sort(), [1, 2]);
+});
+
+test('all 16 bars are equally likely in Module 1', () => {
+  const n = {};
+  for (let seed = 1; seed <= 4000; seed++) {
+    const { picks } = generate({ preset: 'quarters', bars: 2, seed });
+    const bar = picks.slice(0, 4).join('');
+    n[bar] = (n[bar] || 0) + 1;
+  }
+  assert.equal(Object.keys(n).length, 16);
+  for (const c of Object.values(n)) assert.ok(c > 180 && c < 320, `count ${c}`);
 });
 
 test('the Module 1 presets allow all-rest bars', () => {

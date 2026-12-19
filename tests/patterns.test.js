@@ -38,7 +38,7 @@ test('every preset allows all-rest bars', () => {
   let found = false;
   for (let seed = 1; seed < 300 && !found; seed++) {
     const ex = generate({ preset: 'long-values', bars: 8, seed });
-    found = ex.picks.some(bar => bar.length === 1 && bar[0] === 'w');
+    found = ex.picks.some(bar => bar.join('') === 'hh');
   }
   assert.ok(found, 'a whole-rest bar turns up in long-values');
 });
